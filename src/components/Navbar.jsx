@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Volume2, VolumeX, Menu, X, ArrowUpRight, Sparkles } from 'lucide-react'
-import { FiverrIcon } from './Icons'
+import { Volume2, VolumeX, Menu, X, ArrowUpRight } from 'lucide-react'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -57,8 +56,7 @@ export default function Navbar() {
   const navLinks = [
     { label: 'Work', href: '#work' },
     { label: 'Capabilities', href: '#capabilities' },
-    { label: 'Personality', href: '#personality' },
-    { label: 'Process', href: '#process' },
+    { label: 'Achievements', href: '#achievements' },
     { label: 'About', href: '#about' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Contact', href: '#contact' },
@@ -128,18 +126,6 @@ export default function Navbar() {
             )}
           </button>
 
-          {/* Fiverr Direct Gigs */}
-          <a
-            href="https://www.fiverr.com/s/DmQK7qX"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="View Verified Gigs on Fiverr"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1dbf73]/15 text-[#1dbf73] border border-[#1dbf73]/30 hover:bg-[#1dbf73]/25 text-xs font-mono transition-all"
-          >
-            <FiverrIcon className="w-3.5 h-3.5 text-[#1dbf73]" />
-            <span className="font-semibold">Fiverr</span>
-          </a>
-
           {/* Status Badge */}
           <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/25 text-xs text-[#a3bdae]">
             <span className="w-2 h-2 rounded-full bg-[#c5f13b] animate-ping" />
@@ -183,15 +169,6 @@ export default function Navbar() {
               </a>
             ))}
             <div className="pt-2 flex flex-col gap-3">
-              <a
-                href="https://www.fiverr.com/s/DmQK7qX"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono border border-[#1dbf73]/40 bg-[#1dbf73]/15 text-[#1dbf73]"
-              >
-                <FiverrIcon className="w-4 h-4 text-[#1dbf73]" />
-                <span>Hire on Fiverr</span>
-              </a>
               <button
                 onClick={toggleAmbientSound}
                 className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono border border-white/10 bg-white/[0.04] text-[#a3bdae]"

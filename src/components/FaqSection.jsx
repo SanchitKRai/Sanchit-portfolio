@@ -34,10 +34,11 @@ export default function FaqSection() {
                 key={idx}
                 className="rounded-2xl glass-panel border border-white/[0.08] overflow-hidden transition-colors bg-[#0e1a14]/70"
               >
-                <button
-                  onClick={() => toggle(idx)}
-                  className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 hover:bg-white/[0.02] transition-colors"
-                >
+        <button
+          onClick={() => toggle(idx)}
+          aria-expanded={isOpen}
+          className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 hover:bg-white/[0.02] transition-colors"
+        >
                   <span className="text-base sm:text-lg font-semibold text-[#faf8f5]">
                     {faq.q}
                   </span>

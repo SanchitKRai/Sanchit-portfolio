@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowUp, Mail, Heart } from 'lucide-react'
-import { GithubIcon, LinkedinIcon, FiverrIcon } from './Icons'
+import { ArrowUp } from 'lucide-react'
 import { SOCIAL_LINKS } from '../data/projects'
 
 export default function Footer() {
@@ -72,9 +71,6 @@ export default function Footer() {
             </a>
             <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#e2a84b] transition-colors">
               LinkedIn
-            </a>
-            <a href={SOCIAL_LINKS.fiverrDesign} target="_blank" rel="noopener noreferrer" className="hover:text-[#1dbf73] transition-colors">
-              Fiverr
             </a>
             <a href={`mailto:${SOCIAL_LINKS.email}`} className="hover:text-[#faf8f5] transition-colors">
               {SOCIAL_LINKS.email}

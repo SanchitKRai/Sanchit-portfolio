@@ -9,16 +9,16 @@ export default function PersonalitySection() {
         
         {/* Header */}
         <div className="max-w-3xl mb-14 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#e2a84b]">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#e2a84b]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Design Ethos & Versatility</span>
+            <span>Engineering Ethos</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#faf8f5]">
-            Same idea.{' '}
-            <span className="font-serif italic font-normal text-[#c5f13b]">Different</span> personality.
+            Same rigor.{' '}
+            <span className="font-serif italic font-normal text-[#c5f13b]">Different</span> layers.
           </h2>
           <p className="text-base text-[#a3bdae]">
-            A technical mind adaptable across tone and domain: from austere editorial restraint to high-voltage computational vitality.
+            From clinical biomarker parsing and 3D molecular visualization to explainable forecasting pipelines.
           </p>
         </div>
 
@@ -30,17 +30,17 @@ export default function PersonalitySection() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[#a3bdae]">
-                  Vibe 01 · Minimal Editorial
+                  Pillar 01 · Scientific Precision
                 </span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#d4a373]" />
               </div>
               
               <div className="space-y-2">
                 <h3 className="text-3xl font-serif text-[#faf8f5] tracking-tight">
-                  Anything that’s clean.
+                  Clarity over noise.
                 </h3>
                 <p className="text-xs text-[#82a08f] font-mono">
-                  Whitespace · Restraint · Hierarchy
+                  Contracts · Standards · Legibility
                 </p>
               </div>
 
@@ -50,19 +50,19 @@ export default function PersonalitySection() {
                 <div className="h-1.5 w-full bg-white/10 rounded" />
                 <div className="h-1.5 w-4/5 bg-white/10 rounded" />
                 <div className="flex justify-between items-center pt-2">
-                  <span className="text-[10px] font-mono text-[#82a08f]">Focus: Signal &gt; Noise</span>
-                  <span className="text-[10px] font-mono text-[#e2a84b]">0.0ms Fluff</span>
+                  <span className="text-[10px] font-mono text-[#82a08f]">Bundle: HL7 FHIR R4</span>
+                  <span className="text-[10px] font-mono text-[#e2a84b]">136 pytest</span>
                 </div>
               </div>
 
               <p className="text-sm text-[#a3bdae] leading-relaxed">
-                Whitespace used as an active functional component. Razor-sharp typography where every pixel serves cognitive comprehension.
+                Every interface is structured so complex clinical biomarkers, genomic sequences, and model outputs remain legible and verifiable.
               </p>
             </div>
 
             <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#d4a373] font-mono">
-              <span>Used in: Vedica, Gali Labs</span>
-              <span>→ Editorial</span>
+              <span>Used in: Healthspan Passport</span>
+              <span>→ Clinical AI</span>
             </div>
           </div>
 
@@ -71,7 +71,7 @@ export default function PersonalitySection() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[#1f3b28] font-bold">
-                  Vibe 02 · Bio-Cybernetic
+                  Pillar 02 · Bio & Health Vitality
                 </span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0c1a11] animate-ping" />
               </div>
@@ -81,15 +81,15 @@ export default function PersonalitySection() {
                   Data, made human.
                 </h3>
                 <p className="text-xs text-[#1f3b28] font-mono font-semibold">
-                  Vitality · Real-time · Conversational
+                  3D Genomics · Telemetry · Explainable
                 </p>
               </div>
 
               {/* Visual preview box */}
               <div className="p-4 rounded-2xl bg-[#0c1a11] text-[#faf8f5] space-y-2.5 shadow-inner">
                 <div className="flex items-center justify-between text-[11px] font-mono text-[#c5f13b]">
-                  <span>Rosier AI Assistant</span>
-                  <span>Active</span>
+                  <span>CGM + Wearable Fusion</span>
+                  <span>2-Hr Horizon</span>
                 </div>
                 <div className="flex items-end gap-1.5 h-10 pt-2">
                   {[35, 60, 45, 80, 65, 95, 75, 90].map((h, i) => (
@@ -103,13 +103,13 @@ export default function PersonalitySection() {
               </div>
 
               <p className="text-sm text-[#1b3524] font-medium leading-relaxed">
-                High-voltage digital experiences that bring dense biological sequences, telemetry signals, and ML predictions into palpable human terms.
+                Interactive 3D helices, molecular viewers, and explainable risk timelines that translate raw biological and telemetry signals into insight.
               </p>
             </div>
 
             <div className="pt-6 border-t border-[#0c1a11]/20 flex items-center justify-between text-xs font-mono font-bold text-[#0c1a11]">
-              <span>Used in: BioEdge, NextUp</span>
-              <span>→ Vitality</span>
+              <span>Used in: Genome Explorer, T2D Twin</span>
+              <span>→ Bioinformatics</span>
             </div>
           </div>
 
@@ -118,7 +118,7 @@ export default function PersonalitySection() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[#82a08f]">
-                  Vibe 03 · Empirical Rigor
+                  Pillar 03 · Empirical Rigor
                 </span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#c5f13b]" />
               </div>
@@ -128,33 +128,33 @@ export default function PersonalitySection() {
                   Decisions, from facts.
                 </h3>
                 <p className="text-xs text-[#c5f13b] font-mono">
-                  R² Validation · SHAP Metrics · Empirical
+                  SHAP Attribution · RMSE / MAPE · Tests
                 </p>
               </div>
 
               {/* Visual preview box */}
               <div className="p-4 rounded-2xl bg-[#0e1c15] border border-white/[0.07] font-mono text-xs space-y-1.5">
                 <div className="flex justify-between text-[#a3bdae]">
-                  <span>target_kinase:</span>
-                  <span className="text-[#c5f13b]">CDK2</span>
+                  <span>ev_forecast_rmse:</span>
+                  <span className="text-[#c5f13b]">3,782.32 kWh</span>
                 </div>
                 <div className="flex justify-between text-[#a3bdae]">
-                  <span>morgan_bits:</span>
-                  <span className="text-[#e2a84b]">2048</span>
+                  <span>ev_forecast_mape:</span>
+                  <span className="text-[#e2a84b]">16.57%</span>
                 </div>
                 <div className="flex justify-between text-[#a3bdae]">
-                  <span>validation_R2:</span>
-                  <span className="text-[#faf8f5] font-bold">0.7103</span>
+                  <span>docking_targets:</span>
+                  <span className="text-[#faf8f5] font-bold">CDK2 / AChE / DPP-4</span>
                 </div>
               </div>
 
               <p className="text-sm text-[#a3bdae] leading-relaxed">
-                No intuition hand-waving. Machine learning architectures backed by reproducible validation sets, sensitivity analyses, and auditable metrics.
+                No overstated claims. Prototypes backed by explicit evaluation metrics, SHAP attributions, automated tests, and honest scope boundaries.
               </p>
             </div>
 
             <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#c5f13b] font-mono">
-              <span>Used in: DockLens, T2D Twin</span>
+              <span>Used in: DockLens, EV Analytics</span>
               <span>→ Rigor</span>
             </div>
           </div>

@@ -19,6 +19,9 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <div 
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
@@ -45,7 +48,7 @@ export default function ProjectModal({ project, onClose }) {
               {project.category}
             </span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#faf8f5]">
+          <h2 id="project-modal-title" className="text-2xl sm:text-4xl font-extrabold text-[#faf8f5]">
             {project.title}
           </h2>
           <p className="text-sm sm:text-base text-[#e2a84b] font-medium">
@@ -53,14 +56,32 @@ export default function ProjectModal({ project, onClose }) {
           </p>
         </div>
 
-        {/* Hero Image */}
-        <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#060c09] shadow-inner">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full max-h-[420px] object-cover object-top"
-          />
-        </div>
+        {/* Hero Image or Architectural Visual */}
+        {project.image ? (
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#060c09] shadow-inner">
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full max-h-[420px] object-cover object-top"
+            />
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0e1c15] via-[#09120c] to-[#13241b] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[#c5f13b]">
+                {project.visualCode || 'TECHNICAL ARCHITECTURE'}
+              </div>
+              <div className="text-lg font-bold text-[#faf8f5]">{project.shortTitle}</div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {project.tech.slice(0, 4).map((t, i) => (
+                <span key={i} className="px-2.5 py-1 rounded-lg text-xs font-mono bg-black/40 border border-white/10 text-[#eae4d7]">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* If secondary image exists (e.g. Defender chassis) */}
         {project.secondaryImage && (
@@ -128,17 +149,6 @@ export default function ProjectModal({ project, onClose }) {
                 className="px-5 py-2.5 rounded-xl bg-[#e2a84b] hover:bg-[#f5c879] text-[#0b140f] font-semibold text-xs flex items-center gap-2 shadow-lg"
               >
                 <span>Launch Live App</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
-            {project.fiverrUrl && (
-              <a
-                href={project.fiverrUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-[#1dbf73]/15 text-[#1dbf73] hover:bg-[#1dbf73]/25 font-semibold text-xs flex items-center gap-2 border border-[#1dbf73]/30"
-              >
-                <span>Order on Fiverr</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}

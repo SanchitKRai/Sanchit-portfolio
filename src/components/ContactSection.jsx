@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import { Mail, Check, Copy, Send, Sparkles, MapPin, Clock, ArrowUpRight } from 'lucide-react'
-import { GithubIcon, LinkedinIcon, TwitterIcon, FiverrIcon } from './Icons'
+import { Mail, Check, Copy, Send, Sparkles, MapPin, Clock, FileText, Download } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from './Icons'
 import { SOCIAL_LINKS } from '../data/projects'
 
 export default function ContactSection() {
@@ -9,7 +9,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    projectType: 'Machine Learning & Bioinformatics',
+    projectType: 'Data Science & Machine Learning',
     message: ''
   })
 
@@ -51,12 +51,12 @@ export default function ContactSection() {
               </div>
 
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#faf8f5] leading-[1.1]">
-                Have a complex idea? <br />
-                <span className="font-serif italic font-normal text-[#e2a84b]">Let's fix that.</span>
+                Open to roles &amp; <br />
+                <span className="font-serif italic font-normal text-[#e2a84b]">research</span> collaborations.
               </h2>
 
               <p className="text-base text-[#a3bdae] leading-relaxed">
-                Whether you need a specialized predictive model in computational biology, a high-converting luxury web experience, or an end-to-end data product—I'm open for conversations.
+                Looking for opportunities in Data Analysis, Data Science, Machine Learning, Bioinformatics, Computational Biology, and Healthcare AI.
               </p>
             </div>
 
@@ -99,47 +99,38 @@ export default function ContactSection() {
               <div className="p-4 rounded-xl bg-[#0e1a14]/60 border border-white/[0.05] flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#c5f13b]" />
                 <div>
-                  <div className="text-[#faf8f5] font-semibold">Available</div>
-                  <div className="text-[10px]">Q4 2026 / 2027</div>
+                  <div className="text-[#faf8f5] font-semibold">Open to Opportunities</div>
+                  <div className="text-[10px]">Internships · Full-Time · Research</div>
                 </div>
               </div>
             </div>
 
-            {/* Fiverr Verified Gigs Banner */}
-            <div className="p-5 rounded-2xl bg-[#1dbf73]/10 border border-[#1dbf73]/30 space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#1dbf73]">
-                  <FiverrIcon className="w-4 h-4 text-[#1dbf73]" />
-                  <span>Hire Me on Fiverr</span>
+            {/* Resume Download Card */}
+            <a
+              href={SOCIAL_LINKS.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Sanchit_Kumar_Rai_Resume.pdf"
+              className="p-4 rounded-2xl glass-panel border border-white/[0.08] bg-[#0e1a14]/90 hover:border-[#e2a84b]/40 transition-all flex items-center justify-between gap-4 group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#e2a84b]/15 border border-[#e2a84b]/30 flex items-center justify-center text-[#e2a84b]">
+                  <FileText className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-mono text-[#a3bdae] bg-black/40 px-2 py-0.5 rounded">
-                  Escrow Protected
-                </span>
+                <div>
+                  <div className="text-sm font-bold text-[#faf8f5] group-hover:text-[#e2a84b] transition-colors">
+                    Curriculum Vitae / Resume
+                  </div>
+                  <div className="text-xs font-mono text-[#82a08f]">
+                    PDF · 3 Pages · Updated Dec 2026
+                  </div>
+                </div>
               </div>
-              <p className="text-xs text-[#c6d7cc] leading-relaxed">
-                Prefer fixed-scope orders with milestone escrow? Check out my verified Fiverr gigs:
-              </p>
-              <div className="flex flex-col gap-2 pt-1">
-                <a
-                  href={SOCIAL_LINKS.fiverrData}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-black/40 hover:bg-black/60 border border-white/[0.06] text-xs font-mono text-[#faf8f5] hover:text-[#1dbf73] transition-colors"
-                >
-                  <span className="truncate">📊 Business Data Analytics & Dashboards</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#1dbf73]" />
-                </a>
-                <a
-                  href={SOCIAL_LINKS.fiverrDesign}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-black/40 hover:bg-black/60 border border-white/[0.06] text-xs font-mono text-[#faf8f5] hover:text-[#1dbf73] transition-colors"
-                >
-                  <span className="truncate">✨ Modern Luxury Landing Pages & UI/UX</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#1dbf73]" />
-                </a>
-              </div>
-            </div>
+              <span className="px-3 py-1.5 rounded-lg bg-white/[0.06] group-hover:bg-[#e2a84b] group-hover:text-[#0b140f] text-xs font-mono text-[#eae4d7] transition-colors inline-flex items-center gap-1.5 shrink-0">
+                <Download className="w-3.5 h-3.5" />
+                <span>Download</span>
+              </span>
+            </a>
 
             {/* Social Links */}
             <div className="space-y-2">
@@ -236,10 +227,10 @@ export default function ContactSection() {
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#09120c] border border-white/10 focus:border-[#c5f13b] focus:outline-none text-sm text-[#faf8f5] transition-colors"
                     >
-                      <option value="Machine Learning & Bioinformatics">Machine Learning & Computational Biology</option>
-                      <option value="Web UI/UX & Product Design">Web UI/UX & High-Converting Landing Page</option>
-                      <option value="End-to-End Data Web Application">End-to-End Data Web Application (FastAPI / Streamlit / React)</option>
-                      <option value="Research Collaboration or Full-Time Opportunity">Research Collaboration or Full-Time Role</option>
+                      <option value="Data Science & Machine Learning">Data Science, Analytics & Machine Learning</option>
+                      <option value="Bioinformatics & Computational Biology">Bioinformatics & Computational Biology</option>
+                      <option value="Healthcare AI & Clinical Systems">Healthcare AI & Clinical Data Systems</option>
+                      <option value="Full-Time, Internship or Research Role">Full-Time, Internship or Research Collaboration</option>
                     </select>
                   </div>
 
@@ -260,7 +251,7 @@ export default function ContactSection() {
                     className="w-full py-4 rounded-xl bg-[#e2a84b] hover:bg-[#f5c879] text-[#0b140f] font-bold text-sm tracking-wide transition-all shadow-lg hover:shadow-[0_0_25px_rgba(226,168,75,0.4)] flex items-center justify-center gap-2"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Send Message & Schedule Discovery</span>
+                    <span>Send Message</span>
                   </button>
                 </form>
               )}
