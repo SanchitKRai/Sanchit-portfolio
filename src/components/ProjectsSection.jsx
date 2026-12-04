@@ -236,21 +236,36 @@ export default function ProjectsSection({ onSelectProject }) {
                   key={project.id}
                   className="p-6 rounded-2xl glass-panel border border-white/[0.08] bg-[#0d1812]/80 hover:border-[#c5f13b]/30 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-6"
                 >
-                  <div className="space-y-2 max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#c5f13b]/15 text-[#c5f13b] border border-[#c5f13b]/30">
-                        {project.badge}
-                      </span>
-                      <span className="text-xs font-mono text-[#82a08f]">
-                        {project.visualCode}
-                      </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-5 max-w-3xl">
+                    {project.image && (
+                      <div
+                        onClick={() => onSelectProject(project)}
+                        className="w-full sm:w-44 aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-[#060c09] shrink-0 cursor-pointer"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#c5f13b]/15 text-[#c5f13b] border border-[#c5f13b]/30">
+                          {project.badge}
+                        </span>
+                        <span className="text-xs font-mono text-[#82a08f]">
+                          {project.visualCode}
+                        </span>
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-bold text-[#faf8f5]">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-[#a3bdae] leading-relaxed">
+                        {project.overview}
+                      </p>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#faf8f5]">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[#a3bdae] leading-relaxed">
-                      {project.overview}
-                    </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 shrink-0">

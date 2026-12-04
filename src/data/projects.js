@@ -2,6 +2,7 @@ export const SOCIAL_LINKS = {
   github: 'https://github.com/SanchitKRai',
   linkedin: 'https://www.linkedin.com/in/sanchit-kumar-rai/',
   email: 'sanchit.kumar.rai.skr@gmail.com',
+  resume: './Sanchit_Kumar_Rai_Resume.pdf',
 }
 
 export const projects = [
@@ -19,6 +20,7 @@ export const projects = [
       { label: 'Interoperability', value: 'HL7 FHIR R4' }
     ],
     tech: ['Python', 'FastAPI', 'Next.js 15', 'RapidOCR', 'Pydantic V2', 'HL7 FHIR R4'],
+    image: './images/project-healthspan.jpg',
     visualCode: 'HL7-FHIR // PHENOAGE',
     featured: true,
     highlights: [
@@ -118,6 +120,7 @@ export const projects = [
       { label: 'Backend API', value: 'FastAPI + Biopython' }
     ],
     tech: ['React', 'TypeScript', 'Three.js / R3F', 'FastAPI', 'Biopython', 'Zustand'],
+    image: './images/project-genome-explorer.jpg',
     visualCode: '3D-HELIX // BIOPYTHON',
     featured: true,
     highlights: [
@@ -165,6 +168,7 @@ export const projects = [
       { label: 'References', value: 'CPIC + dbSNP' }
     ],
     tech: ['JavaScript', 'VCF Parsing', 'GRCh37 / GRCh38', 'CPIC', 'dbSNP'],
+    image: './images/project-pharmacogenomics.jpg',
     visualCode: 'VCF-PARSER // CPIC',
     featured: false,
     highlights: [

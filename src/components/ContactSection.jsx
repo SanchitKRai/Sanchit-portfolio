@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Mail, Check, Copy, Send, Sparkles, MapPin, Clock } from 'lucide-react'
+import { Mail, Check, Copy, Send, Sparkles, MapPin, Clock, FileText, Download } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './Icons'
 import { SOCIAL_LINKS } from '../data/projects'
 
@@ -104,6 +104,33 @@ export default function ContactSection() {
                 </div>
               </div>
             </div>
+
+            {/* Resume Download Card */}
+            <a
+              href={SOCIAL_LINKS.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Sanchit_Kumar_Rai_Resume.pdf"
+              className="p-4 rounded-2xl glass-panel border border-white/[0.08] bg-[#0e1a14]/90 hover:border-[#e2a84b]/40 transition-all flex items-center justify-between gap-4 group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#e2a84b]/15 border border-[#e2a84b]/30 flex items-center justify-center text-[#e2a84b]">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-[#faf8f5] group-hover:text-[#e2a84b] transition-colors">
+                    Curriculum Vitae / Resume
+                  </div>
+                  <div className="text-xs font-mono text-[#82a08f]">
+                    PDF · 3 Pages · Updated Dec 2026
+                  </div>
+                </div>
+              </div>
+              <span className="px-3 py-1.5 rounded-lg bg-white/[0.06] group-hover:bg-[#e2a84b] group-hover:text-[#0b140f] text-xs font-mono text-[#eae4d7] transition-colors inline-flex items-center gap-1.5 shrink-0">
+                <Download className="w-3.5 h-3.5" />
+                <span>Download</span>
+              </span>
+            </a>
 
             {/* Social Links */}
             <div className="space-y-2">

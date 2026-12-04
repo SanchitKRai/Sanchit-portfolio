@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowDown, ArrowUpRight, Brain, Dna } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Brain, Dna, FileText } from 'lucide-react'
 import { GithubIcon } from './Icons'
 import { SOCIAL_LINKS } from '../data/projects'
 import DataWaveCanvas from './DataWaveCanvas'
@@ -67,6 +67,17 @@ export default function Hero({ onOpenModal }) {
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight className="w-4 h-4 text-[#c5f13b]" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Sanchit_Kumar_Rai_Resume.pdf"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.05] border border-white/10 text-sm font-medium text-[#eae4d7] hover:bg-white/[0.09] hover:border-[#e2a84b]/40 transition-all hover:-translate-y-0.5"
+              >
+                <FileText className="w-4 h-4 text-[#e2a84b]" />
+                <span>Resume (PDF)</span>
               </a>
 
               <a
