@@ -6,22 +6,22 @@ export default function AboutSection() {
     {
       title: 'Machine Learning & AI',
       icon: <Terminal className="w-4 h-4 text-[#c5f13b]" />,
-      skills: ['Scikit-Learn', 'XGBoost', 'SHAP Analysis', 'PyTorch', 'FastAPI', 'Time-Series Forecasting', 'LLM Agent Tooling']
+      skills: ['Scikit-Learn', 'XGBoost', 'SHAP Attribution', 'Time-Series Forecasting', 'RapidOCR & LLM Pipelines', 'Pydantic V2 & Pytest']
     },
     {
-      title: 'Computational Biology & Chem',
+      title: 'Bioinformatics & Health AI',
       icon: <Dna className="w-4 h-4 text-[#e2a84b]" />,
-      skills: ['AutoDock Vina', 'RDKit', 'Biopython', 'Morgan Fingerprints', 'SMILES Processing', 'Protein-Ligand Docking', 'NCBI E-Utilities']
+      skills: ['RDKit & Morgan Fingerprints', 'Biopython (SeqIO / ORFs)', 'HL7 FHIR R4', 'PhenoAge Modeling', 'VCF / Genotype Parsing', 'AutoDock Vina']
     },
     {
-      title: 'Data Engineering & Analytics',
+      title: 'Data Analytics & BI',
       icon: <Code2 className="w-4 h-4 text-[#c5f13b]" />,
-      skills: ['Python 3.12+', 'Pandas & NumPy', 'SQL (PostgreSQL/DuckDB)', 'Streamlit', 'EDA Profiling', 'Matplotlib / Seaborn']
+      skills: ['Python', 'Pandas & NumPy', 'SQL', 'Power BI & RLS', 'Microsoft Fabric', 'EDA & RMSE/MAPE Eval']
     },
     {
-      title: 'UI/UX & Web Development',
+      title: 'Full-Stack Engineering',
       icon: <GraduationCap className="w-4 h-4 text-[#e2a84b]" />,
-      skills: ['React 19', 'Tailwind CSS', 'Vite', 'Figma Auto-Layout', 'Design Systems', 'Modern JavaScript / ES6+', 'Git / GitHub CI/CD']
+      skills: ['FastAPI', 'Streamlit', 'React & Next.js 15', 'TypeScript & Tailwind CSS', 'Three.js / R3F', 'Git & GitHub Actions']
     }
   ]
 
@@ -47,13 +47,13 @@ export default function AboutSection() {
           {/* Bio Text */}
           <div className="lg:col-span-7 space-y-6 text-[#a3bdae] text-base sm:text-lg leading-relaxed">
             <p>
-              I am an undergraduate researcher in <strong className="text-[#faf8f5] font-semibold">Life Sciences at the University of Delhi</strong>, building software and data models at the frontier where biological complexity meets modern computing.
+              I am pursuing a <strong className="text-[#faf8f5] font-semibold">B.Sc. in Life Sciences at the University of Delhi</strong>, building software and predictive models at the intersection of biology, healthcare, and applied machine learning.
             </p>
             <p>
-              My journey started with a fascination for molecular mechanisms: how small chemical changes govern cellular cascades, drug binding, and disease progression. To unpack these systems at scale, I taught myself computational chemistry, data science, and modern web engineering.
+              My work spans <strong className="text-[#c5f13b]">Bioinformatics &amp; Computational Biology</strong> (ligand-based affinity screening in DockLens, 3D genomics in Genome Explorer AI, browser-side VCF parsing) and <strong className="text-[#e2a84b]">Healthcare AI &amp; Data Science</strong> (clinical biomarker extraction and HL7 FHIR R4 export in Healthspan Passport, 2-hour glucose spike forecasting, and Power BI / Microsoft Fabric analytics).
             </p>
             <p>
-              Today, I build tools that span the full pipeline: training surrogate affinity models with <strong className="text-[#c5f13b]">AutoDock & RDKit</strong>, forecasting continuous glucose telemetry with <strong className="text-[#e2a84b]">XGBoost & SHAP</strong>, and engineering conversion-optimized, dark-mode web experiences in <strong className="text-[#faf8f5]">React & Tailwind CSS</strong>.
+              I am actively seeking opportunities in <strong className="text-[#faf8f5]">Data Analysis, Data Science, Machine Learning, Bioinformatics, Computational Biology, and Healthcare AI</strong>—bringing reproducible validation, automated testing, and end-to-end engineering rigor.
             </p>
 
             {/* Philosophy quote card */}
@@ -83,7 +83,7 @@ export default function AboutSection() {
                     <span className="text-[#82a08f]">Delhi, India</span>
                   </div>
                   <div className="text-sm font-semibold text-[#faf8f5]">
-                    Life Sciences · Data Science · ML
+                    B.Sc. Life Sciences · Data Science · AI/ML
                   </div>
                 </div>
               </div>

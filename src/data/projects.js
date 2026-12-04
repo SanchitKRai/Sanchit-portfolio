@@ -1,316 +1,259 @@
-export const FIVERR_LINKS = {
-  dataAnalytics: 'https://www.fiverr.com/s/qb5e94d',
-  luxuryDesign: 'https://www.fiverr.com/s/DmQK7qX'
-}
-
 export const SOCIAL_LINKS = {
   github: 'https://github.com/SanchitKRai',
   linkedin: 'https://www.linkedin.com/in/sanchit-kumar-rai/',
   email: 'sanchit.kumar.rai.skr@gmail.com',
-  fiverrData: 'https://www.fiverr.com/s/qb5e94d',
-  fiverrDesign: 'https://www.fiverr.com/s/DmQK7qX'
 }
 
 export const projects = [
   {
-    id: 'docklens',
-    title: 'DockLens — AI-Based Ligand Affinity Screening',
-    shortTitle: 'DockLens',
-    category: 'Data Science & Bio-ML',
-    badge: 'Computational Biology / ML',
-    tagline: 'Molecular binding affinity surrogate predicting CDK2 inhibition from SMILES strings with 3D rendering.',
-    overview: 'Molecular binding affinity surrogate predicting target inhibition (CDK2) from SMILES strings with Random Forest, Morgan fingerprints, & 3D structure rendering.',
+    id: 'healthspan-passport',
+    title: 'Healthspan Passport — Clinical Biomarker & Biological Age Platform',
+    shortTitle: 'Healthspan Passport',
+    category: 'Bioinformatics & Healthcare AI',
+    badge: 'Healthcare AI / HL7 FHIR R4',
+    tagline: 'From blood test reports to biological age, preventive flags, and clinician handoff.',
+    overview: 'Ingests blood test PDFs or scans, standardizes 25+ clinical biomarkers, computes the Levine et al. (2018) PhenoAge model, and exports a one-page telemedicine summary PDF and HL7 FHIR R4 Observation Bundle.',
     metrics: [
-      { label: 'Held-out Test R²', value: '0.71' },
-      { label: 'Predicted pAffinity', value: '5.09' },
-      { label: 'Estimated Affinity', value: '8170.8 nM' }
+      { label: 'Biomarkers', value: '25+ Panels' },
+      { label: 'Automated Tests', value: '136 pytest' },
+      { label: 'Interoperability', value: 'HL7 FHIR R4' }
     ],
-    tech: ['Python', 'AutoDock Vina', 'Random Forest', 'RDKit', 'Streamlit'],
+    tech: ['Python', 'FastAPI', 'Next.js 15', 'RapidOCR', 'Pydantic V2', 'HL7 FHIR R4'],
+    visualCode: 'HL7-FHIR // PHENOAGE',
+    featured: true,
+    highlights: [
+      'Extracts and normalizes 25+ clinical biomarkers from vector PDFs (pdfplumber) and scanned reports (RapidOCR) with Pydantic V2 validation.',
+      'Computes the published Levine et al. (2018) PhenoAge biological age model alongside deterministic guideline-backed Next Steps screening navigation.',
+      'Provides an interactive AI Companion chat (POST /api/chat) and exports a one-page telemedicine doctor PDF plus HL7 FHIR R4 Observation Bundle.',
+      'Verified by a 136-test pytest suite covering extraction contracts, unit normalization, and clinical rule boundaries.'
+    ],
+    liveUrl: 'https://heathspan.vercel.app/',
+    githubUrl: 'https://github.com/SanchitKRai/Healthspan-Passport'
+  },
+  {
+    id: 'docklens',
+    title: 'DockLens — Ligand-Based Binding Affinity Screening',
+    shortTitle: 'DockLens',
+    category: 'Bioinformatics & Healthcare AI',
+    badge: 'Computational Biology / ML',
+    tagline: 'Ligand-based surrogate model predicting binding affinity from SMILES strings with SHAP explanations.',
+    overview: 'Paste a SMILES string and pick a target (CDK2, AChE, or DPP-4) to get a screening-stage binding affinity prediction in seconds, paired with SHAP descriptor attribution and 3D molecular visualization.',
+    metrics: [
+      { label: 'Targets', value: 'CDK2 / AChE / DPP-4' },
+      { label: 'Explainability', value: 'SHAP' },
+      { label: 'Models', value: 'RF & XGBoost' }
+    ],
+    tech: ['Python', 'RDKit', 'scikit-learn', 'XGBoost', 'SHAP', 'Streamlit'],
     image: './images/project-docklens.png',
     featured: true,
     highlights: [
-      'Engineered end-to-end ligand screening pipeline calculating 2048-bit Morgan circular fingerprints.',
-      'Trained ensemble Random Forest regressor achieving R² = 0.71 on held-out CDK2 kinase validation set.',
-      'Integrated in-browser 3D molecular structure visualizer for instant candidate inspection.',
-      'Published live interactive Streamlit application deployed on BioEdge cloud.'
+      'Engineered ligand-based surrogate screening pipeline converting SMILES strings into molecular descriptors and fingerprints via RDKit.',
+      'Supports multi-target affinity screening across CDK2 (Random Forest), AChE (XGBoost), and DPP-4 (XGBoost) with matching featurization.',
+      'Integrates SHAP descriptor attributions and an in-browser 3D molecular viewer to inspect structural drivers of predicted affinity.',
+      'Deployed as an interactive Streamlit application clearly scoped as a screening-stage research signal.'
     ],
-    liveUrl: 'https://docklens-bioedge.streamlit.app',
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/qb5e94d'
+    liveUrl: 'https://docklens-bioedge.streamlit.app/',
+    githubUrl: 'https://github.com/SanchitKRai/Docklens'
   },
   {
     id: 'type2-diabetes-twin',
-    title: 'Type 2 Diabetes Digital Twin — Streamlit App',
+    title: 'Type 2 Diabetes Digital Twin — 2-Hour Glucose Spike Forecasting',
     shortTitle: 'T2D Digital Twin',
-    category: 'Data Science & Bio-ML',
+    category: 'Bioinformatics & Healthcare AI',
     badge: 'Health Data / XGBoost / SHAP',
-    tagline: 'Virtual patient twin monitoring continuous glucose telemetry and wearable activity.',
-    overview: 'Virtual patient digital twin monitoring continuous glucose streams (CGM) & wearable activity to forecast glucose spikes 2 hours in advance.',
+    tagline: 'Patient-level digital twin PoC predicting glucose spike risk 2 hours ahead from synthetic EHR, CGM, and wearable signals.',
+    overview: 'Combines simulated Electronic Health Record (EHR) data with synthetic CGM, activity, and sleep telemetry using XGBoost, patient-level validation, and SHAP explainability in an interactive Streamlit dashboard.',
     metrics: [
-      { label: 'Forecast Horizon', value: '2 Hours' },
-      { label: 'Telemetry', value: 'CGM + Wearables' },
+      { label: 'Forecast Horizon', value: '2 Hours Ahead' },
+      { label: 'Data Fusion', value: 'EHR + CGM + Wearables' },
       { label: 'Model Core', value: 'XGBoost + SHAP' }
     ],
     tech: ['Python', 'XGBoost', 'SHAP', 'Streamlit', 'Time-Series'],
     image: './images/project-diabetes-twin.png',
     featured: true,
     highlights: [
-      'Simulated continuous glucose telemetry (CGM) fused with biometric wearable activity streams.',
-      'Constructed XGBoost multi-step time series regression predicting hypoglycemic/hyperglycemic excursions 120 minutes ahead.',
-      'Implemented SHAP (SHapley Additive exPlanations) waterfall plots explaining individual patient risk contributors.',
-      'Designed responsive clinical dashboard for synthetic patient profiles with real-time risk gauges.'
+      'Fuses simulated EHR context with synthetic continuous glucose monitoring (CGM), physical activity, and sleep signals.',
+      'Trains an XGBoost model with patient-level validation to estimate whether glucose will exceed a target threshold 2 hours ahead.',
+      'Uses SHAP explanations to surface individual feature contributions driving each patient-level risk estimate.',
+      'Submitted to the Happiest Health Digital Twin Challenge 2026 and deployed as an interactive Streamlit PoC.'
     ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/qb5e94d'
+    liveUrl: 'https://type2diabetes-digitaltwin.streamlit.app/',
+    githubUrl: 'https://github.com/SanchitKRai/Type2Diabetes-DigitalTwin'
   },
   {
-    id: 'rekh-fashion',
-    title: 'REKH — Luxury Artisanal Fashion & Brand Experience',
-    shortTitle: 'REKH Artisanal',
-    category: 'Web UI/UX & Product Design',
-    badge: 'Artisanal Luxury / Fashion E-Commerce',
-    tagline: 'Indian textiles. European lines. A meeting of sensibilities.',
-    overview: 'Minimalist high-fashion editorial digital flagship celebrating Indian textile heritage, architectural silhouettes, and organic tactile storytelling.',
+    id: 'ev-charging-analytics',
+    title: 'EV Charging Analytics — Demand Forecasting & Power BI',
+    shortTitle: 'EV Charging Analytics',
+    category: 'Data Science & Analytics',
+    badge: 'Time-Series Forecasting / BI',
+    tagline: 'End-to-end EV charging session analytics, multi-horizon demand forecasting, and interactive Power BI reporting.',
+    overview: 'Transforms raw EV charging session logs into a daily time series, compares forecasting models using RMSE and MAPE, generates 30/90/365-day demand forecasts, and presents operational insights in Power BI.',
     metrics: [
-      { label: 'Collection Drop', value: 'Edition 01 / AW 2026' },
-      { label: 'Editorial Motif', value: 'The Quiet Confluence' },
-      { label: 'Design System', value: 'Indian Weave x Euro Cut' }
+      { label: 'Forecast RMSE', value: '3,782.32 kWh' },
+      { label: 'Forecast MAPE', value: '16.57%' },
+      { label: 'Horizons', value: '30 / 90 / 365d' }
     ],
-    tech: ['Figma UI/UX', 'Editorial Architecture', 'Luxury E-Commerce', 'Brand Storytelling'],
-    image: './images/project-rekh.jpg',
+    tech: ['Python', 'Time-Series', 'EDA', 'Power BI', 'RMSE / MAPE'],
+    visualCode: 'TS-FORECAST // BI',
     featured: true,
     highlights: [
-      'Engineered serene, museum-grade editorial storefront layout with high-key architectural photography and warm linen textures.',
-      'Designed "The quiet confluence" and "New signatures" product grids with seamless responsive auto-layout.',
-      'Structured "Notes from the house: The beauty of an uneven thread", harmonizing heritage artisanal craft with digital commerce.',
-      'Optimized conversion paths for bespoke luxury fashion connoisseurs.'
+      'Cleaned and aggregated raw EV charging session records into a structured daily time-series dataset.',
+      'Conducted exploratory data analysis across weekday/weekend utilization, monthly seasonality, and growth trends.',
+      'Benchmarked multiple forecasting approaches using RMSE (3,782.32 kWh) and MAPE (16.57%) to generate 30, 90, and 365-day projections.',
+      'Built an interactive Power BI dashboard translating forecast outputs into charging infrastructure planning insights.'
     ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/DmQK7qX'
+    githubUrl: 'https://github.com/SanchitKRai/EV-Charging-Analytics'
   },
   {
-    id: 'voidcult',
-    title: 'VØIDCULT® — The Origin Archive 001 Streetwear UI',
-    shortTitle: 'VØIDCULT Origin',
-    category: 'Web UI/UX & Product Design',
-    badge: 'Fashion / Modern Streetwear',
-    tagline: 'Inspired by Indian architecture. Built for modern streetwear.',
-    overview: 'High-contrast cyber-brutalist e-commerce showcase featuring "The Origin Archive 001" Oversized Classic Tee with Obsidian Black & Oxblood Burgundy colorways.',
+    id: 'genome-explorer',
+    title: 'Genome Explorer AI — 3D Double-Helix & Sequence Analysis',
+    shortTitle: 'Genome Explorer AI',
+    category: 'Bioinformatics & Healthcare AI',
+    badge: '3D Genomics / FastAPI',
+    tagline: 'Interactive 3D double-helix visualizer, 6-frame ORF scanner, point-mutation simulator, and AI genetics tutor.',
+    overview: 'Full-stack bioinformatics workspace pairing a React Three Fiber InstancedMesh 3D helix viewport and Zustand state with a FastAPI + Biopython backend for GC%, molecular weight, 6-frame ORF scanning, and codon mutation effects.',
     metrics: [
-      { label: 'Product Tier', value: 'The Origin ₹1,199' },
-      { label: 'Spec Badges', value: '100% Breathable Cotton' },
-      { label: 'Design Motif', value: 'Ancient Indian Arch' }
+      { label: '3D Viewport', value: 'R3F InstancedMesh' },
+      { label: 'ORF Scanner', value: '6-Frame' },
+      { label: 'Backend API', value: 'FastAPI + Biopython' }
     ],
-    tech: ['Brutalist Typography', 'Product Card UI', 'Lookbook Architecture', 'Figma Auto-Layout'],
-    image: './images/project-voidcult-origin.jpg',
-    secondaryImage: './images/project-voidcult.png',
+    tech: ['React', 'TypeScript', 'Three.js / R3F', 'FastAPI', 'Biopython', 'Zustand'],
+    visualCode: '3D-HELIX // BIOPYTHON',
     featured: true,
     highlights: [
-      'Crafted high-impact e-commerce product card featuring Obsidian Black and Oxblood Burgundy colorway selectors.',
-      'Showcases architectural back-print detail inspired by Indian heritage monuments adapted for oversized streetwear.',
-      'Engineered "The Essentials" trust matrix (100% Cotton, Oversized Fit, Breathable, Durable Print).',
-      'Integrated brutalist typography layout and direct conversion CTA flow.'
+      'Built an interactive 3D double-helix viewport using React Three Fiber (InstancedMesh up to 300 bp) with OrbitControls.',
+      'Implemented FastAPI + Biopython endpoints (/api/analyze, /api/orfs, /api/mutate) for SeqIO parsing, GC%, ssDNA molecular weight, and 6-frame ORF translation.',
+      'Added a point-mutation and codon-effect simulator alongside a rate-limited, cached OpenRouter AI genetics tutor (/api/explain).',
+      'Designed a three-panel bioinformatics workspace managed with TypeScript and Zustand.'
     ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/DmQK7qX'
+    githubUrl: 'https://github.com/SanchitKRai/Genome-explorer'
   },
   {
-    id: 'nyc-airbnb',
-    title: 'NYC Airbnb Predictor — ML & FastAPI Application',
-    shortTitle: 'NYC Airbnb Predictor',
-    category: 'Data Science & Bio-ML',
-    badge: 'Scikit-Learn / FastAPI / Web UI',
-    tagline: 'Real-time machine learning web application predicting Airbnb room-type categories.',
-    overview: 'End-to-end Machine Learning web application predicting Airbnb room-type categories from listing features in real-time.',
+    id: 'hr-attrition-analysis',
+    title: 'HR Attrition Analysis — Microsoft Fabric & Power BI',
+    shortTitle: 'HR Attrition Analysis',
+    category: 'Data Science & Analytics',
+    badge: 'Microsoft Fabric / Power BI',
+    tagline: 'End-to-end workforce attrition analytics built on Microsoft Fabric and Power BI.',
+    overview: 'Identifies workforce attrition patterns across departments and roles using Microsoft Fabric data pipelines, Power BI KPI modeling, and Row-Level Security (RLS) governance.',
     metrics: [
-      { label: 'Inference Latency', value: '< 25ms' },
-      { label: 'Data Scope', value: 'NYC Multi-Borough' },
-      { label: 'Stack', value: 'FastAPI + scikit-learn' }
+      { label: 'Platform', value: 'Microsoft Fabric' },
+      { label: 'BI Layer', value: 'Power BI + RLS' },
+      { label: 'Focus', value: 'Retention Drivers' }
     ],
-    tech: ['Python', 'pandas', 'scikit-learn', 'FastAPI', 'HTML/CSS'],
-    image: './images/project-airbnb.png',
+    tech: ['Microsoft Fabric', 'Power BI', 'SQL', 'Data Modeling', 'RLS'],
+    visualCode: 'FABRIC // POWER-BI',
     featured: true,
     highlights: [
-      'Cleaned and engineered geospatial and pricing features across 48,000+ New York City listings.',
-      'Trained scikit-learn classification pipeline with cross-validated hyperparameter tuning.',
-      'Served production predictions through high-concurrency FastAPI microservice.',
-      'Engineered gradient dusk hero backdrop, interactive listing feature card input form, and instant prediction outcome cards.'
+      'Architected an end-to-end HR analytics pipeline in Microsoft Fabric feeding an interactive Power BI reporting layer.',
+      'Structured attrition KPIs and segment breakdowns to surface high-risk cohorts by role, tenure, and department.',
+      'Implemented a Row-Level Security (RLS) model so leadership and regional stakeholders view scoped workforce metrics.'
     ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/qb5e94d'
+    githubUrl: 'https://github.com/SanchitKRai/HR-attrition-analysis'
   },
   {
-    id: 'bioedge',
-    title: 'BioEdge — AI Assistant Platform for Life Sciences',
-    shortTitle: 'BioEdge Platform',
-    category: 'Data Science & Bio-ML',
-    badge: 'EdTech / AI SaaS',
-    tagline: 'India’s first AI platform tailored for biology and computational life-science learners.',
-    overview: 'Dark cyber-green themed educational & AI suite featuring custom chatbot UI (Rosier assistant), quick prompt chips, and career pathways.',
+    id: 'pharmacogenomics-explainer',
+    title: 'Pharmacogenomics Explainer — Browser-Side Genotype & VCF Parser',
+    shortTitle: 'Pharmacogenomics Explainer',
+    category: 'Bioinformatics & Healthcare AI',
+    badge: 'Bioinformatics / Secondary',
+    tagline: 'Client-side 23andMe, AncestryDNA, and single-sample VCF parser with CPIC and dbSNP context.',
+    overview: 'Educational research prototype that parses consumer genotype TXT/TSV exports and single-sample VCF files entirely in the browser, tracks no-calls and build coordinates (GRCh37/GRCh38), and links CPIC and dbSNP references.',
     metrics: [
-      { label: 'AI Engine', value: 'Rosier Assistant' },
-      { label: 'Audience', value: 'Life Science Students' },
-      { label: 'Tooling', value: 'Bio-Radar + Sandbox' }
+      { label: 'Formats', value: 'TXT / TSV / VCF' },
+      { label: 'Privacy', value: '100% Client-Side' },
+      { label: 'References', value: 'CPIC + dbSNP' }
     ],
-    tech: ['React', 'Python', 'OpenRouter AI', 'Bioinformatics', 'Tailwind CSS'],
-    image: './images/project-bioedge.png',
-    featured: true,
-    highlights: [
-      'Architected custom life-sciences conversational AI assistant (Rosier) optimized for biological mechanism reasoning.',
-      'Curated Bio-Radar career pathways, curated internships, and computational biology learning tracks.',
-      'Built dark cyber-green theme with modular prompt chips and student-friendly workflow templates.'
-    ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/qb5e94d'
-  },
-  {
-    id: 'datalens',
-    title: 'DataLens — In-Browser Data Quality & EDA Studio',
-    shortTitle: 'DataLens Studio',
-    category: 'Data Science & Bio-ML',
-    badge: 'Data Analytics / Web App',
-    tagline: 'Turn raw CSV & XLSX data into actionable visual insights with zero server latency.',
-    overview: 'Automated data profiling engine featuring missing value visualization, correlation matrix analysis, and high-performance client-side CSV parsing.',
-    metrics: [
-      { label: 'Engine', value: '100% Client-Side' },
-      { label: 'Processing Speed', value: 'Instant (~10k rows)' },
-      { label: 'Features', value: 'EDA + Quality Score' }
-    ],
-    tech: ['Data Analytics', 'EDA', 'Statistical Modeling', 'Web App'],
-    image: './images/project-datalens.png',
+    tech: ['JavaScript', 'VCF Parsing', 'GRCh37 / GRCh38', 'CPIC', 'dbSNP'],
+    visualCode: 'VCF-PARSER // CPIC',
     featured: false,
     highlights: [
-      'Zero-upload client-side data privacy engine: CSVs never leave the user’s browser.',
-      'Instant calculation of dataset quality score, missing value distributions, and column types.',
-      'Interactive Pearson correlation matrix and distribution histograms generated on the fly.'
+      'Auto-detects 4-column TXT/TSV, AncestryDNA 5-column exports, and single-sample VCF files directly in the browser with zero server upload.',
+      'Explicitly tracks no-calls (--, 00, missing VCF genotypes), indels, malformed rows, and duplicate rsIDs without overstating clinical claims.',
+      'Labels GRCh37/hg19 or GRCh38/hg38 using exact chromosome/position matches and links curated markers to CPIC and dbSNP sources.'
     ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/qb5e94d'
+    githubUrl: 'https://github.com/SanchitKRai/Pharmacogenomics-explainer'
+  }
+];
+
+export const achievements = [
+  {
+    challenge: 'Build 2036',
+    host: 'TiE Global Summit 2026 (Hybrid)',
+    project: 'Healthspan Passport',
+    date: 'Nov 30, 2026',
+    status: 'Submitted',
+    repoUrl: 'https://github.com/SanchitKRai/Healthspan-Passport',
+    liveUrl: 'https://heathspan.vercel.app/'
   },
   {
-    id: 'nextup',
-    title: 'NextUp — AI Career Exploration & Dynamic Roadmap Platform',
-    shortTitle: 'NextUp',
-    category: 'Data Science & Bio-ML',
-    badge: 'Full-Stack / Data App',
-    tagline: 'From confused to career-proof with personalized milestone roadmaps.',
-    overview: 'Interactive web tool helping users transition into career-proof tech paths with custom milestone timelines, salary distributions (₹14–25L), and AI impact assessments.',
-    metrics: [
-      { label: 'Salary Benchmarks', value: '₹14L – ₹25L' },
-      { label: 'Timeline Structure', value: '12-Month Plan' },
-      { label: 'Audience', value: 'Tier-3 College Grads' }
-    ],
-    tech: ['React', 'Python', 'Data Pipelines', 'AI Guidance'],
-    image: './images/project-nextup.png',
-    featured: false,
-    highlights: [
-      'Tailored for Indian college students navigating tech career shifts.',
-      'Dynamic interactive roadmap visualization breaking complex tech stacks into digestible phases.',
-      'Integrated honest compensation statistics and AI disruption impact metrics per career trajectory.'
-    ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/qb5e94d'
+    challenge: 'Digital Twin Challenge 2026',
+    host: 'Happiest Health (Unstop)',
+    project: 'Type 2 Diabetes Digital Twin',
+    date: 'Oct 18, 2026',
+    status: 'Submitted',
+    repoUrl: 'https://github.com/SanchitKRai/Type2Diabetes-DigitalTwin',
+    liveUrl: 'https://type2diabetes-digitaltwin.streamlit.app/'
   },
   {
-    id: 'gali-labs',
-    title: 'Gali Labs 92 — Premium Footwear Landing Page',
-    shortTitle: 'Gali Labs 92',
-    category: 'Web UI/UX & Product Design',
-    badge: 'E-Commerce / Footwear / Luxury UI',
-    tagline: 'Walk different. Always. High-converting luxury digital experience.',
-    overview: 'Dark-mode aesthetic, dynamic hero typography layout, 3D exploded view component showcases ("See full construction"), direct CTA positioning, and seamless mobile responsiveness.',
-    metrics: [
-      { label: 'Visual Style', value: 'Dark Luxury Editorial' },
-      { label: 'Conversion Hook', value: '3D Component Explode' },
-      { label: 'Deliverable', value: 'Full Landing Experience' }
-    ],
-    tech: ['Figma UI/UX', 'Tailwind CSS', 'Conversion Architecture', 'Responsive Design'],
-    image: './images/project-gali-labs.png',
-    featured: true,
-    highlights: [
-      'Engineered immersive dark-mode aesthetic with olive and lime athletic shoe accents.',
-      'Created interactive 3D exploded view breakdown showcasing insole, midsole, and upper textile layers.',
-      'Structured conversion-first visual hierarchy with high-contrast call-to-actions and trust signals.'
-    ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/DmQK7qX'
+    challenge: 'SupeRR Selector Season 2 (IPL 2027)',
+    host: 'Rajasthan Royals (Unstop)',
+    project: 'RR War Room',
+    date: 'Nov 16, 2026',
+    status: 'Submitted',
+    repoUrl: 'https://github.com/SanchitKRai/RR-auction',
+    liveUrl: 'https://rr-chi-taupe.vercel.app'
   },
   {
-    id: 'defender-v8',
-    title: 'Defender V8 — Automotive Specs & Configurator UI',
-    shortTitle: 'Defender V8',
-    category: 'Web UI/UX & Product Design',
-    badge: 'Automotive / Luxury UI',
-    tagline: 'Built for everywhere. Refined for anywhere.',
-    overview: 'Interactive chassis breakdown UI, dark-mode luxury theme, detailed spec tables, and clean navigation tailored for high-ticket automotive products.',
-    metrics: [
-      { label: 'Interface Type', value: 'Interactive Configurator' },
-      { label: 'Aesthetic', value: 'Stealth Matte Luxury' },
-      { label: 'Chassis Breakdown', value: '3D Engine & Suspension' }
-    ],
-    tech: ['Figma Auto-Layout', 'Design Systems', 'Chassis Breakdown UI', 'High-Ticket Sales Flow'],
-    image: './images/project-defender.png',
-    secondaryImage: './images/project-defender-chassis.png',
-    featured: true,
-    highlights: [
-      'Engineered stealth dark-mode automotive configurator interface with cinematic product spotlighting.',
-      'Designed technical chassis sub-assembly breakdown view highlighting powertrain, suspension, and AWD transmission.',
-      'Streamlined spec comparisons and bespoke configuration flows for premium buyer persona.'
-    ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/DmQK7qX'
+    challenge: 'Future Health Digital Innovation',
+    host: 'Hack2skill (Hybrid)',
+    project: "LOC — Men's Health Check",
+    date: 'Nov 20, 2026',
+    status: 'Submitted',
+    repoUrl: 'https://github.com/SanchitKRai/future-health-male-triage',
+    liveUrl: null
   },
   {
-    id: 'vedica',
-    title: 'Vedica Himalayan Spring Water — FMCG Showcase',
-    shortTitle: 'Vedica Spring Water',
-    category: 'Web UI/UX & Product Design',
-    badge: 'Consumer Goods / FMCG',
-    tagline: 'Purity, sealed at the source.',
-    overview: 'Clean minimalist aesthetic, glassmorphism overlays, brand storytelling alignment, and streamlined purchase flow.',
-    metrics: [
-      { label: 'Design Language', value: 'Pristine Glassmorphism' },
-      { label: 'Brand Story', value: 'Himalayan Source Trace' },
-      { label: 'Optimization', value: 'Streamlined Checkout' }
-    ],
-    tech: ['Figma', 'Adobe Suite', 'Glassmorphism', 'Brand Architecture'],
-    image: './images/project-vedica.png',
-    featured: false,
-    highlights: [
-      'Conveyed mineral purity and natural mountain origin through layered glassmorphism cards.',
-      'Designed frictionless 1-click ordering flow with clear nutritional and mineral composition indicators.',
-      'Harmonized typography with tranquil natural color palette reflecting Himalayan authenticity.'
-    ],
-    githubUrl: 'https://github.com/SanchitKRai',
-    fiverrUrl: 'https://www.fiverr.com/s/DmQK7qX'
+    challenge: 'College Society Challenge',
+    host: 'University Challenge',
+    project: 'BIOVERSE',
+    date: 'Oct 2026',
+    status: 'Built',
+    repoUrl: 'https://github.com/SanchitKRai/BIOVERSE',
+    liveUrl: null
+  },
+  {
+    challenge: 'Build with Google Gemini',
+    host: 'Google / Hack2skill (Virtual)',
+    project: 'VyaparFlow — Voice-Driven Agentic Workflow Automation',
+    date: 'Dec 03, 2026',
+    status: 'In Progress',
+    repoUrl: null,
+    liveUrl: null
   }
 ];
 
 export const services = [
   {
-    category: 'Data Science & Machine Learning',
-    title: 'For Founders, Biotech & Data Teams',
-    description: 'Transforming biological and enterprise data into high-accuracy predictive engines, automated ML pipelines, and production-grade tools.',
-    fiverrUrl: 'https://www.fiverr.com/s/qb5e94d',
-    fiverrLabel: 'Order Data Analytics Gig on Fiverr',
+    category: 'Data Science, ML & Bioinformatics',
+    title: 'Predictive Modeling & Life Sciences',
+    description: 'Turning high-dimensional biological, clinical, and operational datasets into validated predictive models, explainable pipelines, and reproducible tools.',
     offerings: [
-      { title: 'Interactive Sales & Data Dashboards', desc: 'Custom business intelligence dashboards, KPI trackers, and automated data profiling engines.' },
-      { title: 'End-to-End ML Pipelines', desc: 'From data cleansing and feature engineering to model training, cross-validation, and deployment with FastAPI or Streamlit.' },
-      { title: 'Computational Biology & Chemoinformatics', desc: 'Molecular docking surrogates, RDKit chemical fingerprints, protein-ligand screening, and bioinformatics sequence analysis.' },
-      { title: 'Health Signal & Time-Series Modeling', desc: 'Continuous sensor telemetry, digital twin forecasting, and physiological spike risk prediction (XGBoost, SHAP).' }
+      { title: 'Clinical & Healthcare AI Systems', desc: 'Biomarker extraction, PhenoAge modeling, HL7 FHIR R4 interoperability, and explainable risk forecasting (XGBoost, SHAP).' },
+      { title: 'Computational Biology & Cheminformatics', desc: 'Ligand-based binding affinity surrogates (RDKit, scikit-learn), 3D sequence/ORF analysis (Biopython), and VCF/genotype parsing.' },
+      { title: 'Time-Series Forecasting & Analytics', desc: 'End-to-end EDA, demand forecasting evaluated with RMSE/MAPE, and executive dashboards in Power BI & Microsoft Fabric.' },
+      { title: 'Reproducible Validation & Testing', desc: 'Patient-level and held-out validation splits, Pydantic contract checks, and automated pytest suites.' }
     ]
   },
   {
-    category: 'Product Design & Frontend Engineering',
-    title: 'For Brands, SaaS & Modern Products',
-    description: 'Designing high-converting digital products, luxury dark-mode landing pages, and interactive UI systems engineered to sell and inspire.',
-    fiverrUrl: 'https://www.fiverr.com/s/DmQK7qX',
-    fiverrLabel: 'Order Luxury Landing Page Gig on Fiverr',
+    category: 'Full-Stack ML & Data Engineering',
+    title: 'Production APIs & Interactive Consoles',
+    description: 'Bridging notebooks and real users with fast inference APIs, type-safe frontends, and interactive scientific visualization.',
     offerings: [
-      { title: 'Modern Luxury Product Landing Pages', desc: 'Conversion-engineered web architectures with editorial typography, smooth motion, and 3D visual showcases.' },
-      { title: 'Interactive Web Applications', desc: 'Modern responsive web applications built with React, Tailwind CSS, Vite, and client-side statistical engines.' },
-      { title: 'Design Systems & Figma-to-Code', desc: 'Structured component libraries, token systems, and pixel-perfect implementation with organized layer hierarchies.' },
-      { title: 'Conversational AI & Dashboard Interfaces', desc: 'Engaging chatbot frontends, prompt chip ecosystems, and dense telemetry dashboards built for clarity.' }
+      { title: 'FastAPI & Python ML Backends', desc: 'Serving trained scikit-learn, XGBoost, and Biopython pipelines through structured REST endpoints and validation contracts.' },
+      { title: 'Interactive Data & 3D Web Apps', desc: 'Building responsive consoles in React, Next.js, TypeScript, Streamlit, and Three.js / React Three Fiber.' },
+      { title: 'Privacy-First Client-Side Processing', desc: 'In-browser parsing and analysis for sensitive genomic (VCF/TSV) and tabular datasets without server-side data retention.' },
+      { title: 'Automated Testing & CI/CD', desc: 'Clean repository architecture, GitHub Actions deployment workflows, and transparent technical documentation.' }
     ]
   }
 ];
@@ -318,52 +261,52 @@ export const services = [
 export const processSteps = [
   {
     number: '01',
-    name: 'Discovery',
-    title: 'Problem Framing & Data Audit',
-    desc: 'Unpacking domain constraints, defining ground-truth success metrics, and auditing dataset quality or user journey requirements.'
+    name: 'Framing',
+    title: 'Problem & Domain Audit',
+    desc: 'Defining ground-truth targets, clinical or scientific boundaries, and auditing raw dataset quality and leakage risks.'
   },
   {
     number: '02',
     name: 'Architecture',
-    title: 'System & Experience Blueprint',
-    desc: 'Structuring model pipelines, selecting algorithms (XGBoost, Random Forest, PyTorch), or drafting wireframes and conversion flow.'
+    title: 'Pipeline & System Design',
+    desc: 'Selecting appropriate baselines, feature engineering strategies (RDKit, time-series lags, OCR), and API contracts.'
   },
   {
     number: '03',
     name: 'Build',
-    title: 'Rapid Engineering & Synthesis',
-    desc: 'Writing clean, vectorized Python pipelines or modular React components. Fast iterative sprints with continuous deliverables.'
+    title: 'Modular Engineering',
+    desc: 'Writing reproducible Python ML/bioinformatics pipelines paired with clean FastAPI, Streamlit, or React/Next.js interfaces.'
   },
   {
     number: '04',
-    name: 'Iterate',
-    title: 'Rigorous Empirical Validation',
-    desc: 'Testing generalization with held-out validation sets, cross-validation R² checks, latency stress-testing, and UX audits.'
+    name: 'Validate',
+    title: 'Empirical Verification',
+    desc: 'Evaluating generalization on held-out or patient-level splits, inspecting SHAP attributions, and running automated tests.'
   },
   {
     number: '05',
-    name: 'Launch',
-    title: 'Deployment & Knowledge Transfer',
-    desc: 'Deploying to cloud endpoints (FastAPI, Streamlit, Vercel), setting up documentation, and ensuring full maintainability.'
+    name: 'Ship',
+    title: 'Deployment & Documentation',
+    desc: 'Deploying live demos on Vercel, Render, or Streamlit Cloud with clear scope, limitations, and reproducible setup docs.'
   }
 ];
 
 export const personalityCards = [
   {
     id: 'clean',
-    title: 'Anything that’s clean.',
-    subtitle: 'Minimal Editorial',
+    title: 'Clarity over noise.',
+    subtitle: 'Scientific Precision',
     bg: 'bg-[#121c17] text-[#eae5d9] border-[#223b2c]',
     accent: '#d4a373',
-    desc: 'White space as a feature. Razor-sharp typography and intentional restraint where every single pixel serves a communication purpose.'
+    desc: 'Every interface is structured so complex clinical biomarkers, genomic sequences, and model outputs remain legible and verifiable.'
   },
   {
     id: 'human',
     title: 'Data, made human.',
-    subtitle: 'Bio & Cyber Vitality',
+    subtitle: 'Bio & Health Vitality',
     bg: 'bg-[#c5f13b] text-[#0c1a11] border-[#d8fc59]',
     accent: '#0c1a11',
-    desc: 'Vibrant, energetic data experiences that turn dense biological sequences and complex models into engaging, palpable stories.'
+    desc: 'Interactive 3D helices, molecular viewers, and explainable risk timelines that translate raw biological and telemetry signals into insight.'
   },
   {
     id: 'facts',
@@ -371,33 +314,29 @@ export const personalityCards = [
     subtitle: 'Evidence-First Rigor',
     bg: 'bg-[#080e0a] text-[#eae5d9] border-[#1a2d21]',
     accent: '#e2a84b',
-    desc: 'No vague guesswork. Models with verified R² validation metrics, explainable SHAP attributions, and bulletproof statistical foundations.'
+    desc: 'No overstated claims. Prototypes backed by explicit evaluation metrics, SHAP attributions, automated tests, and honest scope boundaries.'
   }
 ];
 
 export const faqs = [
   {
-    q: 'Can I hire you through Fiverr directly with escrow security?',
-    a: 'Yes! You can hire me directly through my verified Fiverr gigs: (1) Business Data Analytics & Interactive Sales Dashboards (https://www.fiverr.com/s/qb5e94d) and (2) Modern Luxury Product Landing Pages & Website UI/UX (https://www.fiverr.com/s/DmQK7qX). Both include Fiverr buyer protection, milestone delivery, and direct messaging.'
+    q: 'What roles and opportunities am I currently targeting?',
+    a: 'I am targeting internships, research collaborations, and entry-level roles across Data Analysis, Data Science, Machine Learning, Bioinformatics, Computational Biology, and Healthcare AI.'
   },
   {
-    q: 'What types of projects do you take on?',
-    a: 'I specialize in two complementary areas: (1) Data Science, Machine Learning, and Computational Biology (predictive models, bioinformatics tooling, time-series forecasting, interactive Streamlit/FastAPI apps) and (2) High-impact Product Design & Web Engineering (custom React/Tailwind websites, luxury brand landing pages, and interactive dashboards).'
+    q: 'How does a B.Sc. Life Sciences background shape my technical work?',
+    a: 'Training in Life Sciences at the University of Delhi gives me direct fluency in molecular biology, genetics, and physiological systems—allowing me to design domain-aware features and respect biological and clinical boundaries rather than treating datasets as abstract numbers.'
   },
   {
-    q: 'How does your background in Life Sciences enhance your data science work?',
-    a: 'Biological data is famously high-dimensional, noisy, and non-linear. Training at the intersection of life sciences and computational algorithms gives me deep intuition for feature engineering, biochemical mechanisms, and rigorous experimental validation—ensuring models generalize instead of overfitting.'
+    q: 'How do you validate models and avoid overstating prototype results?',
+    a: 'I use held-out or patient-level validation splits, report concrete metrics (such as RMSE, MAPE, or R²), inspect feature attributions with SHAP, and explicitly document when a tool is a research or screening-stage prototype rather than a clinical product.'
   },
   {
-    q: 'Can you help deploy models to live web applications?',
-    a: 'Yes! Rather than leaving machine learning code stuck in Jupyter Notebooks, I build production-ready applications with FastAPI backends, Streamlit interactive consoles, and modern React/Tailwind frontends hosted on platforms like Vercel, Streamlit Cloud, or AWS.'
+    q: 'What is your primary technical stack?',
+    a: 'For Data Science, ML, and Bioinformatics: Python, scikit-learn, XGBoost, SHAP, RDKit, Biopython, Pandas, SQL, Power BI, and Microsoft Fabric. For application engineering: FastAPI, Streamlit, React, Next.js, TypeScript, Tailwind CSS, and Three.js.'
   },
   {
-    q: 'What is your typical project timeline and collaboration model?',
-    a: 'Timelines vary from 1–2 weeks for focused landing pages or ML proof-of-concepts, to 4–8 weeks for comprehensive end-to-end data products. I work with clear milestone deliverables, weekly syncs, and transparent progress updates.'
-  },
-  {
-    q: 'How do I get in touch for custom collaborations?',
-    a: 'You can email me directly at sanchit.kumar.rai.skr@gmail.com, message me on LinkedIn (linkedin.com/in/sanchit-kumar-rai/), or book a package directly on Fiverr.'
+    q: 'How can recruiters, labs, or collaborators get in touch?',
+    a: 'You can reach me directly at sanchit.kumar.rai.skr@gmail.com, connect on LinkedIn (linkedin.com/in/sanchit-kumar-rai/), or explore my repositories on GitHub (@SanchitKRai).'
   }
 ];

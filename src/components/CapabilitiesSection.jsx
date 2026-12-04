@@ -18,7 +18,7 @@ export default function CapabilitiesSection() {
             <span className="font-serif italic font-normal text-[#e2a84b]">build</span> together?
           </h2>
           <p className="text-base text-[#a3bdae]">
-            A rare intersection: deep domain fluency in life sciences and computational algorithms paired with production frontend craft.
+            Combining domain fluency in life sciences and predictive modeling with full-stack data engineering.
           </p>
         </div>
 
@@ -70,21 +70,9 @@ export default function CapabilitiesSection() {
                   href="#contact"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#e2a84b] hover:text-[#f5c879] transition-colors"
                 >
-                  <span>Direct Inquiry</span>
+                  <span>Discuss Collaboration</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
-
-                {srv.fiverrUrl && (
-                  <a
-                    href={srv.fiverrUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1dbf73]/15 text-[#1dbf73] border border-[#1dbf73]/30 hover:bg-[#1dbf73]/25 text-xs font-mono font-medium transition-all"
-                  >
-                    <span>{srv.fiverrLabel}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
               </div>
 
             </div>

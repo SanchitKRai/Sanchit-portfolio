@@ -6,6 +6,7 @@ import PersonalitySection from './components/PersonalitySection'
 import CapabilitiesSection from './components/CapabilitiesSection'
 import ProcessSection from './components/ProcessSection'
 import AboutSection from './components/AboutSection'
+import AchievementsSection from './components/AchievementsSection'
 import FaqSection from './components/FaqSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
@@ -27,6 +28,7 @@ export default function App() {
         <CapabilitiesSection />
         <ProcessSection />
         <AboutSection />
+        <AchievementsSection />
         <FaqSection />
         <ContactSection />
       </main>
